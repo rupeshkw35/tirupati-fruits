@@ -44,6 +44,11 @@
       "href": "https://wa.me/919990211322"
     }
   },
+  "floatingVideoAd": {
+    "src": "/ads.mp4",
+    "ariaLabel": "Promotional video",
+    "closeLabel": "Close video ad"
+  },
   "hero": {
     "id": "home",
     "badge": "Serving the Fruit Industry Since 2000",
@@ -54,6 +59,7 @@
     "autoSlideMs": 4500,
     "slides": [
       {
+        "type": "image",
         "src": "/hero-1.webp",
         "alt": "Tirupati Fruits LLP Fresh Harvest Slide 1"
       },

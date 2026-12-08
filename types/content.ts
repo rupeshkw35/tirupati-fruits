@@ -1,6 +1,7 @@
 export interface ImageAsset {
   src: string;
   alt: string;
+  type?: "image" | "video";
 }
 
 export interface NavLink {
@@ -236,6 +237,12 @@ export interface FloatingActionsContent {
   whatsapp: NavLink;
 }
 
+export interface FloatingVideoAdContent {
+  src: string;
+  ariaLabel: string;
+  closeLabel: string;
+}
+
 export interface SiteContent {
   site: {
     title: string;
@@ -243,6 +250,7 @@ export interface SiteContent {
   };
   header: HeaderContent;
   floatingActions: FloatingActionsContent;
+  floatingVideoAd: FloatingVideoAdContent;
   hero: HeroContent;
   about: AboutContent;
   network: NetworkSectionContent;

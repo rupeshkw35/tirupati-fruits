@@ -136,14 +136,27 @@ export function HeroCarousel({ hero }: { hero: HeroContent }) {
                     : "scale-110 duration-[1400ms]"
                 }`}
               >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  priority={idx === 0}
-                  sizes="100vw"
-                  className="object-cover object-center"
-                />
+                {slide.type === "video" || slide.src.endsWith(".mp4") ? (
+                  <video
+                    src={slide.src}
+                    aria-label={slide.alt}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    className="h-full w-full object-cover object-center"
+                  />
+                ) : (
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                )}
               </div>
             </div>
           );

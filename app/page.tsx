@@ -5,6 +5,7 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 import { CatalogToInquiryFlow } from "@/components/CatalogAndInquiry";
 import { GallerySection } from "@/components/GallerySection";
 import { FaqSection } from "@/components/FaqAccordion";
+import { FloatingVideoAd } from "@/components/FloatingVideoAd";
 import {
   AboutSection,
   CitiesSection,
@@ -47,6 +48,7 @@ export default function Home() {
       </main>
       <FooterSection footer={content.footer} />
       <FloatingBottomBar actions={content.floatingActions} />
+      <FloatingVideoAd ad={content.floatingVideoAd} />
     </div>
   );
 }
