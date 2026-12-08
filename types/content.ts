@@ -241,6 +241,8 @@ export interface FloatingVideoAdContent {
   src: string;
   ariaLabel: string;
   closeLabel: string;
+  muteLabel: string;
+  unmuteLabel: string;
 }
 
 export interface SiteContent {

@@ -47,7 +47,9 @@
   "floatingVideoAd": {
     "src": "/ads.mp4",
     "ariaLabel": "Promotional video",
-    "closeLabel": "Close video ad"
+    "closeLabel": "Close video ad",
+    "muteLabel": "Mute video",
+    "unmuteLabel": "Unmute video"
   },
   "hero": {
     "id": "home",
