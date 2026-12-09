@@ -28,7 +28,7 @@ export function FloatingVideoAd({ ad }: { ad: FloatingVideoAdContent }) {
   return (
     <aside
       aria-label={ad.ariaLabel}
-      className="fixed bottom-20 right-3 z-50 flex justify-end sm:bottom-6 sm:right-6"
+      className="fixed bottom-20 right-2.5 z-50 flex justify-end sm:bottom-6 sm:right-6"
     >
       <div className="group relative inline-block overflow-hidden rounded-2xl shadow-2xl">
         {/* Top-Right Close Icon */}
@@ -101,7 +101,7 @@ export function FloatingVideoAd({ ad }: { ad: FloatingVideoAdContent }) {
           loop
           playsInline
           preload="auto"
-          className="block h-auto max-h-[42vh] w-auto max-w-[11rem] sm:max-h-[48vh] sm:max-w-[14rem] md:max-w-[16rem]"
+          className="block h-auto max-h-[34vh] w-auto max-w-[9.5rem] sm:max-h-[48vh] sm:max-w-[14rem] md:max-w-[16rem]"
         />
       </div>
     </aside>

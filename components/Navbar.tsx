@@ -75,7 +75,7 @@ export function Navbar({ header }: NavbarProps) {
             height={88}
             priority
             className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
-              scrolled ? "h-14 sm:h-16" : "h-18 sm:h-[86px]"
+              scrolled ? "h-11 sm:h-16" : "h-14 sm:h-[82px]"
             }`}
           />
         </a>

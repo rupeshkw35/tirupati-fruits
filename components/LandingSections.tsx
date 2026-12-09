@@ -756,10 +756,10 @@ export function FloatingBottomBar({
 }) {
   return (
     <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 sm:bottom-6">
-      <div className="flex max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-full bg-white/85 p-1.5 shadow-[0_18px_50px_-14px_rgba(2,6,23,0.4)] ring-1 ring-slate-900/10 backdrop-blur-xl">
+      <div className="flex max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-full bg-white/90 p-1 shadow-[0_18px_50px_-14px_rgba(2,6,23,0.4)] ring-1 ring-slate-900/10 backdrop-blur-xl sm:p-1.5">
         <a
           href={actions.quote.href}
-          className="inline-flex items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-semibold text-slate-800 transition-colors duration-200 hover:bg-slate-900/[0.06] focus-visible:outline-2 focus-visible:outline-[#16a34a] sm:px-6 sm:text-sm"
+          className="inline-flex items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors duration-200 hover:bg-slate-900/[0.06] focus-visible:outline-2 focus-visible:outline-[#16a34a] sm:px-6 sm:py-2.5 sm:text-sm"
         >
           {actions.quote.label}
         </a>
@@ -768,7 +768,7 @@ export function FloatingBottomBar({
           href={actions.whatsapp.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#16a34a] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(22,163,74,0.8)] transition-all duration-200 hover:bg-[#15803d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16a34a] active:scale-[0.97] sm:px-6 sm:text-sm"
+          className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#16a34a] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(22,163,74,0.8)] transition-all duration-200 hover:bg-[#15803d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16a34a] active:scale-[0.97] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-sm"
         >
           <svg
             className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5"
@@ -788,7 +788,7 @@ export function FloatingBottomBar({
 export function FooterSection({ footer }: { footer: FooterContent }) {
   return (
     <footer className="mt-auto bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column (Big Logo Only) */}
           <div>

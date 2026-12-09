@@ -188,7 +188,7 @@ export function HeroCarousel({ hero }: { hero: HeroContent }) {
       </div>
 
       {/* Hero content */}
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pb-36 pt-24 text-center sm:px-16 lg:pb-40 lg:pt-32">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-44 pt-24 text-center sm:px-16 sm:pb-40 lg:pt-32">
         <div {...reveal(100)}>
           <div className="mb-8 inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#bbf7d0] sm:px-5 sm:text-xs sm:tracking-[0.18em] shadow-[0_8px_32px_-8px_rgba(22,163,74,0.5)] ring-1 ring-[#16a34a]/30 backdrop-blur-md">
             <span className="relative flex h-2 w-2">
@@ -285,7 +285,7 @@ export function HeroCarousel({ hero }: { hero: HeroContent }) {
       {/* Bottom control bar: counter, progress indicators, arrows */}
       {slideCount > 1 && (
         <div className="absolute inset-x-0 bottom-0 z-20 border-t border-white/10 bg-gradient-to-t from-slate-950/60 to-transparent">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-10 sm:py-6">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pb-16 pt-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4 sm:px-10 sm:py-6">
             <div className="hidden items-baseline gap-2 font-semibold tabular-nums text-white sm:flex">
               <span className="text-2xl">
                 {String(activeIndex + 1).padStart(2, "0")}
@@ -296,7 +296,7 @@ export function HeroCarousel({ hero }: { hero: HeroContent }) {
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-1.5 sm:gap-2.5">
               {hero.slides.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -307,7 +307,7 @@ export function HeroCarousel({ hero }: { hero: HeroContent }) {
                     aria-label={slide.alt}
                     aria-current={isActive}
                     className={`group relative h-6 cursor-pointer transition-all duration-500 focus:outline-none ${
-                      isActive ? "w-14 sm:w-20" : "w-6 sm:w-8"
+                      isActive ? "w-9 sm:w-20" : "w-4 sm:w-8"
                     }`}
                   >
                     <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/25 transition-colors group-hover:bg-white/45">
@@ -334,12 +334,12 @@ export function HeroCarousel({ hero }: { hero: HeroContent }) {
               })}
             </div>
 
-            <div className="flex items-center gap-2.5 sm:justify-self-end">
+            <div className="flex items-center gap-2 sm:gap-2.5 sm:justify-self-end">
               <button
                 type="button"
                 onClick={goPrev}
                 aria-label={hero.controls.prevLabel}
-                className="group flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 backdrop-blur-md transition-all duration-300 hover:border-[#4ade80]/60 hover:bg-[#16a34a] hover:text-white focus-visible:outline-2 focus-visible:outline-[#4ade80] active:scale-95"
+                className="group flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 backdrop-blur-md transition-all duration-300 hover:border-[#4ade80]/60 hover:bg-[#16a34a] hover:text-white focus-visible:outline-2 focus-visible:outline-[#4ade80] active:scale-95 sm:h-11 sm:w-11"
               >
                 <span className="transition-transform duration-300 group-hover:-translate-x-0.5">
                   <ArrowIcon direction="left" />
