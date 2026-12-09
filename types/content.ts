@@ -245,6 +245,12 @@ export interface FloatingVideoAdContent {
   unmuteLabel: string;
 }
 
+export interface PopupBannerContent {
+  src: string;
+  alt: string;
+  closeLabel: string;
+}
+
 export interface SiteContent {
   site: {
     title: string;
@@ -253,6 +259,7 @@ export interface SiteContent {
   header: HeaderContent;
   floatingActions: FloatingActionsContent;
   floatingVideoAd: FloatingVideoAdContent;
+  popupBanner: PopupBannerContent;
   hero: HeroContent;
   about: AboutContent;
   network: NetworkSectionContent;

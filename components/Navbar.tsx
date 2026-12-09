@@ -50,14 +50,18 @@ export function Navbar({ header }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_-6px_rgba(22,163,74,0.12)] border-b border-emerald-900/10"
-          : "bg-[#f8faf8]/95 backdrop-blur-sm border-b border-emerald-900/5"
+          ? "border-b border-emerald-900/10 bg-white/95 shadow-[0_4px_24px_-6px_rgba(22,163,74,0.12)] backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Logo Only (Big) */}
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+          scrolled ? "py-2" : "py-3"
+        }`}
+      >
+        {/* Brand Logo Only */}
         <a
           href={header.brand.href}
           onClick={() => handleLinkClick(header.brand.href)}
@@ -70,7 +74,9 @@ export function Navbar({ header }: NavbarProps) {
             width={160}
             height={88}
             priority
-            className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-16"
+            className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
+              scrolled ? "h-14 sm:h-16" : "h-18 sm:h-[86px]"
+            }`}
           />
         </a>
 
@@ -87,16 +93,20 @@ export function Navbar({ header }: NavbarProps) {
                 href={link.href}
                 onClick={() => handleLinkClick(link.href)}
                 className={`relative py-1 text-[15px] font-medium transition-colors duration-200 ${
-                  isActive
-                    ? "text-[#15803d]"
-                    : "text-[#16a34a] hover:text-[#15803d]"
+                  scrolled
+                    ? isActive
+                      ? "text-[#15803d]"
+                      : "text-[#16a34a] hover:text-[#15803d]"
+                    : isActive
+                      ? "text-white"
+                      : "text-white/90 hover:text-white"
                 }`}
               >
                 {link.label}
                 <span
-                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#16a34a] transition-transform duration-300 origin-center ${
-                    isActive ? "scale-x-100" : "scale-x-0"
-                  }`}
+                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-center rounded-full transition-transform duration-300 ${
+                    scrolled ? "bg-[#16a34a]" : "bg-[#4ade80]"
+                  } ${isActive ? "scale-x-100" : "scale-x-0"}`}
                 />
               </a>
             );
@@ -107,7 +117,11 @@ export function Navbar({ header }: NavbarProps) {
         <div className="hidden items-center md:flex">
           <a
             href={header.actions.callNow.href}
-            className="inline-flex items-center gap-2 rounded-full border border-[#16a34a]/45 bg-white px-5 py-2.5 text-sm font-semibold text-[#16a34a] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#16a34a] hover:bg-emerald-50/70 hover:shadow-sm active:translate-y-0"
+            className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 ${
+              scrolled
+                ? "border-[#16a34a]/45 bg-white text-[#16a34a] hover:border-[#16a34a] hover:bg-emerald-50/70"
+                : "border-white/50 bg-white/10 text-white backdrop-blur-xs hover:border-white hover:bg-white/20"
+            }`}
           >
             <svg
               className="h-4 w-4 shrink-0"
@@ -135,7 +149,11 @@ export function Navbar({ header }: NavbarProps) {
               ? header.mobileMenu.closeLabel
               : header.mobileMenu.openLabel
           }
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#16a34a]/30 bg-white text-[#16a34a] transition-colors duration-200 hover:bg-emerald-50 md:hidden"
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 md:hidden ${
+            scrolled
+              ? "border-[#16a34a]/30 bg-white text-[#16a34a] hover:bg-emerald-50"
+              : "border-white/40 bg-white/10 text-white backdrop-blur-xs hover:bg-white/20"
+          }`}
         >
           {mobileOpen ? (
             <svg

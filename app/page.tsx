@@ -6,6 +6,7 @@ import { CatalogToInquiryFlow } from "@/components/CatalogAndInquiry";
 import { GallerySection } from "@/components/GallerySection";
 import { FaqSection } from "@/components/FaqAccordion";
 import { FloatingVideoAd } from "@/components/FloatingVideoAd";
+import { PopupBanner } from "@/components/PopupBanner";
 import {
   AboutSection,
   CitiesSection,
@@ -49,6 +50,7 @@ export default function Home() {
       <FooterSection footer={content.footer} />
       <FloatingBottomBar actions={content.floatingActions} />
       <FloatingVideoAd ad={content.floatingVideoAd} />
+      <PopupBanner banner={content.popupBanner} />
     </div>
   );
 }

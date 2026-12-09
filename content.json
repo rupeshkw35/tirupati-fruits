@@ -51,6 +51,11 @@
     "muteLabel": "Mute video",
     "unmuteLabel": "Unmute video"
   },
+  "popupBanner": {
+    "src": "/Popup-Banner.webp",
+    "alt": "Tirupati Fruits LLP Popup Banner",
+    "closeLabel": "Close popup banner"
+  },
   "hero": {
     "id": "home",
     "badge": "Serving the Fruit Industry Since 2000",
