@@ -2,7 +2,18 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+### Get a Quote
+
+The form sends quote requests through Gmail SMTP. If you don't have a `.env.local` file yet, copy [`.env.example`](.env.example) to `.env.local` in the project root. Fill in these values only in `.env.local`.
+
+- Set `SMTP_USER` to the Gmail address that will send and receive quote requests. When a customer provides an email address, replying to the message reaches them directly.
+- Set `SMTP_APP_PASSWORD` to a [Google app password](https://myaccount.google.com/apppasswords) generated for that account with 2-Step Verification enabled. Keep your regular Google password private.
+
+Restart the development server after editing `.env.local`. Git ignores this file. For production, set both variables in your hosting provider's server environment and redeploy. Keep the names as shown so the credentials stay on the server.
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev

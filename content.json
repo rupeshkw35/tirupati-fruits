@@ -547,6 +547,9 @@
       "messageLabel": "Additional Requirements",
       "messagePlaceholder": "Delivery location, packaging preferences, or schedule",
       "submitLabel": "Get Quotation",
+      "sendingLabel": "Sending request…",
+      "validationMessage": "Check your name, phone number and quantity. Use 7 to 15 digits for your phone number and a valid email address if provided.",
+      "errorMessage": "We couldn't send your request. Please try again or call our wholesale desk.",
       "successTitle": "Quotation Request Submitted!",
       "successMessage": "Thank you! Our wholesale desk will contact you within 2 hours with rates and availability.",
       "resetLabel": "Submit Another Inquiry"

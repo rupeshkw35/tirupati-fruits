@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
+import { sendQuoteRequest, type QuoteResult } from "@/app/send-quote-request";
 import type {
   CatalogContent,
   CatalogItem,
@@ -220,11 +221,28 @@ export function InquirySection({
   const [email, setEmail] = useState("");
   const [quantity, setQuantity] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [result, setResult] = useState<QuoteResult | null>(null);
+  const [isSending, startTransition] = useTransition();
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSending) return;
+
+    startTransition(async () => {
+      try {
+        const status = await sendQuoteRequest({
+          name,
+          phone,
+          email,
+          fruit: selectedFruit,
+          quantity,
+          message,
+        });
+        setResult(status);
+      } catch {
+        setResult("failed");
+      }
+    });
   };
 
   const handleReset = () => {
@@ -234,7 +252,7 @@ export function InquirySection({
     setQuantity("");
     setMessage("");
     onFruitChange("");
-    setSubmitted(false);
+    setResult(null);
   };
 
   return (
@@ -259,8 +277,8 @@ export function InquirySection({
 
         <RevealOnScroll delayMs={100}>
           <div className="mt-10 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xl shadow-emerald-900/5 sm:p-10">
-            {submitted ? (
-              <div className="py-8 text-center">
+            {result === "sent" ? (
+              <div role="status" className="py-8 text-center">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[#16a34a]">
                   <svg
                     className="h-7 w-7"
@@ -290,7 +308,7 @@ export function InquirySection({
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} aria-busy={isSending} className="space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -302,6 +320,8 @@ export function InquirySection({
                     <input
                       id="inq-name"
                       type="text"
+                      disabled={isSending}
+                      maxLength={120}
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -319,6 +339,8 @@ export function InquirySection({
                     <input
                       id="inq-phone"
                       type="tel"
+                      disabled={isSending}
+                      maxLength={30}
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
@@ -339,6 +361,8 @@ export function InquirySection({
                     <input
                       id="inq-email"
                       type="email"
+                      disabled={isSending}
+                      maxLength={254}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={inquiry.form.emailPlaceholder}
@@ -354,6 +378,7 @@ export function InquirySection({
                     </label>
                     <select
                       id="inq-fruit"
+                      disabled={isSending}
                       value={selectedFruit}
                       onChange={(e) => onFruitChange(e.target.value)}
                       className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 outline-none transition-colors focus:border-[#16a34a] focus:bg-white focus:ring-2 focus:ring-[#16a34a]/15"
@@ -378,6 +403,8 @@ export function InquirySection({
                   <input
                     id="inq-quantity"
                     type="text"
+                    disabled={isSending}
+                    maxLength={120}
                     required
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
@@ -396,6 +423,8 @@ export function InquirySection({
                   <textarea
                     id="inq-message"
                     rows={3}
+                    disabled={isSending}
+                    maxLength={2000}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={inquiry.form.messagePlaceholder}
@@ -403,9 +432,18 @@ export function InquirySection({
                   />
                 </div>
 
+                {!isSending && result && (
+                  <p role="alert" className="text-sm font-medium text-rose-700">
+                    {result === "invalid"
+                      ? inquiry.form.validationMessage
+                      : inquiry.form.errorMessage}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-6 py-4 text-base font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803d] hover:shadow-lg"
+                  disabled={isSending}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-6 py-4 text-base font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803d] hover:shadow-lg disabled:cursor-wait disabled:opacity-70"
                 >
                   <svg
                     className="h-5 w-5"
@@ -420,7 +458,7 @@ export function InquirySection({
                     <path d="m22 2-7 20-4-9-9-4Z" />
                     <path d="M22 2 11 13" />
                   </svg>
-                  <span>{inquiry.form.submitLabel}</span>
+                  <span>{isSending ? inquiry.form.sendingLabel : inquiry.form.submitLabel}</span>
                 </button>
               </form>
             )}

@@ -138,6 +138,9 @@ export interface InquiryFormContent {
   messageLabel: string;
   messagePlaceholder: string;
   submitLabel: string;
+  sendingLabel: string;
+  validationMessage: string;
+  errorMessage: string;
   successTitle: string;
   successMessage: string;
   resetLabel: string;
